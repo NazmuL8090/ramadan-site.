@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>রমজান ২০২৬ সময়সূচি</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Scheherazade&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:linear-gradient(135deg,#0a1a2f,#003366);color:#fff;overflow-x:hidden}
+
+/* Header */
+header{
+text-align:center;
+padding:25px 15px;
+font-family:'Scheherazade',serif;
+color:#ffd700;
+text-shadow:0 0 10px #00ffcc;
+}
+header h1{font-size:26px}
+
+/* Hero */
+.hero{text-align:center;padding:20px}
+.hero h2{font-size:28px;color:#00ffcc;font-family:'Scheherazade',serif}
+.hero p{opacity:.9;margin-top:5px}
+
+/* Card */
+.card{
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(12px);
+padding:20px;
+border-radius:15px;
+margin:20px auto;
+max-width:700px;
+box-shadow:0 0 20px rgba(255,215,0,.3);
+text-align:center;
+font-family:'Scheherazade',serif;
+}
+
+/* Selector */
+.selector{text-align:center;margin:20px}
+select{
+padding:10px 15px;
+border-radius:10px;
+border:none;
+font-size:16px;
+cursor:pointer;
+outline:none;
+}
+.result{margin-top:15px;font-size:18px;color:#00ffcc;font-weight:600}
+
+/* Table */
+.table-container{
+width:95%;
+max-width:900px;
+margin:30px auto;
+overflow-x:auto;
+border-radius:15px;
+}
+table{
+width:100%;
+border-collapse:collapse;
+background:#fff;
+color:#000;
+}
+th,td{padding:10px;text-align:center}
+th{background:#006400;color:#fff}
+tr:nth-child(even){background:#f2f2f2}
+tr:hover{background:#d9ffd9}
+.today{background:#ffe680 !important;font-weight:bold}
+
+/* Footer */
+footer{
+text-align:center;
+padding:20px;
+    background:#0f3d2e;
+
+color:#ffffff;
+margin-top:30px;
+font-family:'Poppins',sans-serif;
+font-size:14px;
+line-height:1.6;
+}
+
+@media(max-width:600px){
+.hero h2{font-size:22px}
+header h1{font-size:20px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>পবিত্র মাহে রমজান ১৪৪৭ হিজরি</h1>
+<p>১৪৩২ বঙ্গাব্দ, ২০২৬ খ্রিস্টাব্দ</p>
+</header>
+
+<section class="hero">
+<h2>রমজান মোবারক 🌙</h2>
+<p>সেহরি ও ইফতারের সময়সূচি (ঢাকা)</p>
+</section>
+
+<div class="card">
+<h3 style="color:#ffd700;">হাদিস শরীফ</h3>
+<p style="margin-top:10px;">
+“যে ব্যক্তি ঈমানের সাথে ও সওয়াবের আশায় রমজানের রোজা রাখে,
+তার পূর্বের গুনাহ মাফ করে দেওয়া হয়।”
+</p>
+<p style="margin-top:8px;font-size:14px;opacity:.8;">
+— সহিহ বুখারি ও মুসলিম
+</p>
+</div>
+
+<div class="card" id="phaseCard">
+রোজ নির্বাচন করুন
+</div>
+
+<div class="selector">
+<select id="daySelect" onchange="showTime()">
+<option value="">-- রমজানের দিন নির্বাচন করুন --</option>
+</select>
+<div class="result" id="result"></div>
+</div>
+
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>দিন</th>
+<th>তারিখ</th>
+<th>সেহরি</th>
+<th>ইফতার</th>
+</tr>
+</thead>
+<tbody id="tableBody"></tbody>
+</table>
+</div>
+
+<footer>
+© 2026 | 
+Narayanganj, Bangladesh -➤ Web Designer & Developer by Nazmul Huda
+</footer>
+
+<script>
+const sehriTimes=["5:10 AM","5:09 AM","5:08 AM","5:07 AM","5:06 AM","5:05 AM","5:04 AM","5:03 AM","5:02 AM","5:01 AM","5:00 AM","4:59 AM","4:58 AM","4:57 AM","4:56 AM","4:55 AM","4:54 AM","4:53 AM","4:52 AM","4:51 AM","4:50 AM","4:49 AM","4:48 AM","4:47 AM","4:46 AM","4:45 AM","4:44 AM","4:43 AM","4:42 AM","4:41 AM"];
+
+const iftarTimes=["5:58 PM","5:58 PM","5:59 PM","5:59 PM","6:00 PM","6:01 PM","6:01 PM","6:02 PM","6:02 PM","6:03 PM","6:04 PM","6:04 PM","6:05 PM","6:06 PM","6:06 PM","6:07 PM","6:08 PM","6:08 PM","6:09 PM","6:10 PM","6:11 PM","6:11 PM","6:12 PM","6:13 PM","6:13 PM","6:14 PM","6:14 PM","6:15 PM","6:15 PM","6:15 PM"];
+
+const startDate=new Date("2026-02-19");
+const select=document.getElementById("daySelect");
+const tableBody=document.getElementById("tableBody");
+
+for(let i=0;i<30;i++){
+let option=document.createElement("option");
+option.value=i;
+option.text="রমজান "+(i+1);
+select.appendChild(option);
+
+let date=new Date(startDate);
+date.setDate(startDate.getDate()+i);
+
+let row=document.createElement("tr");
+row.innerHTML=`<td>${i+1}</td>
+<td>${date.getDate()} ${date.toLocaleString('bn-BD',{month:'short'})}</td>
+<td>${sehriTimes[i]}</td>
+<td>${iftarTimes[i]}</td>`;
+
+let today=new Date();
+if(today.toDateString()===date.toDateString()){
+row.classList.add("today");
+}
+
+tableBody.appendChild(row);
+}
+
+function showTime(){
+let day=select.value;
+if(day!==""){
+document.getElementById("result").innerHTML=
+"সেহরি: "+sehriTimes[day]+" | ইফতার: "+iftarTimes[day];
+document.getElementById("phaseCard").innerHTML=
+"রমজান দিন "+(parseInt(day)+1);
+}else{
+document.getElementById("result").innerHTML="";
+document.getElementById("phaseCard").innerHTML="রোজ নির্বাচন করুন";
+}
+}
+</script>
+
+</body>
+</html>
